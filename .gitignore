@@ -30,3 +30,9 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Build artifacts
+*.zip
+*.exe
+gh/
+gh.zip
