@@ -1,0 +1,99 @@
+# IPv6-Notify 配置文件
+# 复制此文件为 config.yaml 并根据需要修改
+
+# 主机标识
+host:
+  name: "家庭电脑"  # 自定义主机名，用于通知显示
+
+# 监控设置
+monitor:
+  interval: 300  # 检测间隔（秒），默认5分钟
+  interface: ""  # 指定网卡名称，留空自动检测
+
+# 服务场景配置（支持多服务）
+services:
+  # 远程桌面
+  - name: "远程桌面"
+    enabled: true
+    port: 3389  # 默认RDP端口，可修改
+    protocol: "rdp"
+    url_template: "[{ipv6}]:{port}"
+
+  # 文件共享
+  - name: "文件共享"
+    enabled: false
+    port: 445
+    protocol: "smb"
+    url_template: "\\\\[{ipv6}]"
+
+  # 个人网站
+  - name: "个人网站"
+    enabled: false
+    port: 80
+    protocol: "http"
+    url_template: "http://[{ipv6}]"
+
+  # SSH
+  - name: "SSH"
+    enabled: false
+    port: 22
+    protocol: "ssh"
+    url_template: "ssh://[{ipv6}]:{port}"
+
+  # 自定义服务
+  - name: "自定义服务"
+    enabled: false
+    port: 8080
+    protocol: "http"
+    url_template: "http://[{ipv6}]:{port}"
+
+# 通知渠道（启用哪个就配置哪个）
+notifications:
+  # 邮件通知
+  email:
+    enabled: false
+    smtp_server: "smtp.qq.com"
+    smtp_port: 465
+    use_ssl: true
+    username: "your_email@qq.com"
+    password: "your_authorization_code"  # QQ邮箱授权码
+    from_addr: "your_email@qq.com"
+    to_addrs:
+      - "your_email@qq.com"
+
+  # 企业微信机器人
+  wechat_work:
+    enabled: false
+    webhook_url: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY"
+
+  # 钉钉机器人
+  dingtalk:
+    enabled: false
+    webhook_url: "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN"
+    secret: ""  # 加签密钥，可选
+
+  # Telegram Bot
+  telegram:
+    enabled: false
+    bot_token: "YOUR_BOT_TOKEN"
+    chat_id: "YOUR_CHAT_ID"
+
+  # Server酱（微信推送）
+  serverchan:
+    enabled: false
+    send_key: "YOUR_SEND_KEY"
+
+  # Bark（iOS推送）
+  bark:
+    enabled: false
+    server_url: "https://api.day.app"
+    device_key: "YOUR_DEVICE_KEY"
+
+# 高级设置
+advanced:
+  log_file: "ipv6-notify.log"
+  log_level: "INFO"
+  max_log_size: "10MB"
+  backup_count: 5
+  auto_start: false  # 开机自启
+  minimize_to_tray: true  # 最小化到托盘

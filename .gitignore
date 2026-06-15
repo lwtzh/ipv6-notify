@@ -1,0 +1,32 @@
+# 配置文件（包含敏感信息）
+config.yaml
+
+# 日志文件
+*.log
+
+# IPv6地址记录文件
+ipv6.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+dist/
+build/
+*.egg-info/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
